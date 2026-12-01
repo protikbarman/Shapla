@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio | Rajshahi Cantonment Public School & College</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f0d0c;
+      --card: rgba(28, 24, 21, 0.78);
+      --border: rgba(245, 166, 35, 0.25);
+      --accent: #f59e0b;
+      --accent-glow: rgba(245, 158, 11, 0.35);
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+    }
+
+    [data-theme="cinema"] {
+      --bg: #090d16;
+      --card: rgba(17, 25, 40, 0.8);
+      --border: rgba(56, 189, 248, 0.28);
+      --accent: #38bdf8;
+      --accent-glow: rgba(56, 189, 248, 0.32);
+    }
+
+    [data-theme="pitch"] {
+      --bg: #07130d;
+      --card: rgba(13, 31, 22, 0.8);
+      --border: rgba(52, 211, 153, 0.28);
+      --accent: #10b981;
+      --accent-glow: rgba(16, 185, 129, 0.32);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Outfit', 'Hind Siliguri', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background-color 0.4s ease;
+    }
+
+    /* Animated Ambient Bokeh Background */
+    .bokeh-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(75px);
+      opacity: 0.32;
+      background: var(--accent);
+      animation: float 14s infinite alternate ease-in-out;
+    }
+
+    .orb:nth-child(1) { width: 360px; height: 360px; top: -80px; left: -60px; }
+    .orb:nth-child(2) { width: 300px; height: 300px; bottom: 5%; right: -50px; animation-delay: -5s; }
+    .orb:nth-child(3) { width: 220px; height: 220px; top: 45%; left: 45%; animation-delay: -9s; }
+
+    @keyframes float {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(35px, -40px) scale(1.15); }
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 24px 20px 60px;
+    }
+
+    /* Top Bar */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding: 14px 20px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      backdrop-filter: blur(14px);
+      margin-bottom: 28px;
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .theme-btn, .action-btn {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: all 0.25s ease;
+    }
+
+    .theme-btn:hover, .action-btn:hover {
+      background: var(--accent);
+      color: #09090b;
+      box-shadow: 0 0 18px var(--accent-glow);
+    }
+
+    /* Hero Section */
+    .hero {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 28px;
+      align-items: stretch;
+      margin-bottom: 28px;
+    }
+
+    @media (max-width: 820px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .glass-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 26px;
+      backdrop-filter: blur(16px);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Portrait Card */
+    .portrait-box {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .img-frame {
+      width: 100%;
+      aspect-ratio: 4 / 4.5;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 2px solid var(--accent);
+      box-shadow: 0 0 28px var(--accent-glow);
+      position: relative;
+      background: #1e1b18;
+    }
+
+    .img-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: filter 0.3s ease;
+    }
+
+    .upload-label {
+      margin-top: 14px;
+      display: inline-block;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border);
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: 0.25s;
+    }
+
+    .upload-label:hover {
+      background: var(--accent);
+      color: #000;
+    }
+
+    /* Bio Info */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: 2.1rem;
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+
+    .institution {
+      font-size: 1.05rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .about-text {
+      color: var(--muted);
+      line-height: 1.75;
+      font-size: 1.02rem;
+      margin-bottom: 22px;
+    }
+
+    /* Skills Section */
+    .section-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+    }
+
+    .skill-item {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .skill-item:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+    }
+
+    .skill-header {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 600;
+      margin-bottom: 8px;
+      font-size: 0.96rem;
+    }
+
+    .bar-bg {
+      height: 7px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 999px;
+    }
+
+    /* Interactive Tools Grid */
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 24px;
+      margin-top: 28px;
+    }
+
+    .lut-buttons {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .reflex-box {
+      margin-top: 14px;
+      height: 120px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px dashed var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      user-select: none;
+      font-weight: 700;
+      font-size: 1.05rem;
+      transition: background 0.2s;
+    }
+
+    .reflex-box.ready {
+      background: #dc2626;
+      color: #fff;
+    }
+
+    .reflex-box.go {
+      background: #16a34a;
+      color: #fff;
+    }
+
+    /* Edit Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(8px);
+      z-index: 50;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal.open {
+      display: flex;
+    }
+
+    .modal-content {
+      width: 100%;
+      max-width: 480px;
+      background: #181512;
+      border: 1px solid var(--accent);
+      border-radius: 20px;
+      padding: 24px;
+    }
+
+    .modal-content label {
+      display: block;
+      margin-top: 12px;
+      margin-bottom: 6px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .modal-content input, .modal-content textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.06);
+      color: #fff;
+      font-family: inherit;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bokeh-bg">
+    <div class="orb"></div>
+    <div class="orb"></div>
+    <div class="orb"></div>
+  </div>
+
+  <div class="container">
+    <!-- Header & Theme Switcher -->
+    <header>
+      <div class="logo">🎬 CREATIVE<span>BIO</span></div>
+      <div class="controls">
+        <button class="theme-btn" onclick="setTheme('default')">🌅 Golden Hour</button>
+        <button class="theme-btn" onclick="setTheme('cinema')">🎥 Cinema Blue</button>
+        <button class="theme-btn" onclick="setTheme('pitch')">⚽ Pitch Green</button>
+        <button class="action-btn" onclick="toggleModal(true)">✏️ বায়ো এডিট করুন</button>
+      </div>
+    </header>
+
+    <!-- Main Hero Section -->
+    <section class="hero">
+      <!-- Left: Portrait Image -->
+      <div class="glass-card portrait-box">
+        <div class="img-frame">
+          <!-- আপনার ছবির ফাইলের নাম এখানে 'profile.jpg' হিসেবে দিন অথবা ওয়েবসাইট থেকেই আপলোড করুন -->
+          <img id="profileImg" src="profile.jpg" alt="Profile Photo" onerror="this.src='https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80'">
+        </div>
+        <label class="upload-label">
+          📷 নিজের ছবি পরিবর্তন করুন
+          <input type="file" accept="image/*" hidden onchange="previewImage(event)">
+        </label>
+      </div>
+
+      <!-- Right: Bio & Skills -->
+      <div class="glass-card">
+        <div class="badge">✨ Visual Storyteller & Athlete</div>
+        <h1 id="displayName">আপনার নাম এখানে</h1>
+        <div class="institution" id="displayBio">
+          🎓 Studying at Rajshahi Cantonment Public School and College
+        </div>
+        <p class="about-text" id="displayAbout">
+          I am a dedicated humanities student with a keen eye for visual storytelling developed through comprehensive video editing training. Alongside my academic focus, I thrive on the precision and dynamism of sports, carrying that same energy and strategic mindset into my creative projects.
+        </p>
+
+        <div class="section-title">⚡ দক্ষতা ও খেলাধুলা (Skills & Sports)</div>
+        <div class="skills-grid">
+          <div class="skill-item">
+            <div class="skill-header">
+              <span>⚽ ফুটবল (Football)</span>
+              <span>92%</span>
+            </div>
+            <div class="bar-bg"><div class="bar-fill" style="width: 92%;"></div></div>
+          </div>
+
+          <div class="skill-item">
+            <div class="skill-header">
+              <span>🏸 ব্যাডমিন্টন (Badminton)</span>
+              <span>90%</span>
+            </div>
+            <div class="bar-bg"><div class="bar-fill" style="width: 90%;"></div></div>
+          </div>
+
+          <div class="skill-item">
+            <div class="skill-header">
+              <span>🎬 ভিডিও এডিটিং (Video Editing)</span>
+              <span>94%</span>
+            </div>
+            <div class="bar-bg"><div class="bar-fill" style="width: 94%;"></div></div>
+          </div>
+
+          <div class="skill-item">
+            <div class="skill-header">
+              <span>📚 মানবিক ও বিশ্লেষণ (Humanities)</span>
+              <span>88%</span>
+            </div>
+            <div class="bar-bg"><div class="bar-fill" style="width: 88%;"></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Creative & Sports Tools -->
+    <section class="tools-grid">
+      <!-- Tool 1: Video Editor Color Grade Studio -->
+      <div class="glass-card">
+        <div class="section-title">🎞️ ভিডিও কালার-গ্রেড স্টুডিও (LUT Filter)</div>
+        <p style="color: var(--muted); font-size: 0.92rem;">
+          ভিডিও এডিটিংয়ের কালার গ্রেডিং মোড টেস্ট করতে নিচের বাটনগুলোতে ক্লিক করে ছবির টোন পরিবর্তন করুন:
+        </p>
+        <div class="lut-buttons">
+          <button class="theme-btn" onclick="applyLut('none')">Original</button>
+          <button class="theme-btn" onclick="applyLut('sepia(0.35) saturate(1.45) contrast(1.08)')">Golden Hour</button>
+          <button class="theme-btn" onclick="applyLut('contrast(1.2) saturate(1.25) hue-rotate(-12deg)')">Teal & Orange</button>
+          <button class="theme-btn" onclick="applyLut('grayscale(1) contrast(1.25)')">Noir B&W</button>
+        </div>
+      </div>
+
+      <!-- Tool 2: Badminton & Football Reflex Tester -->
+      <div class="glass-card">
+        <div class="section-title">🏸 অ্যাথলেট রিফ্লেক্স টেস্টার</div>
+        <p style="color: var(--muted); font-size: 0.92rem;">
+          ব্যাডমিন্টন স্ম্যাশ বা ফুটবল গোলকিপিংয়ের মতো আপনার রিফ্লেক্স স্পিড কত দ্রুত? পরীক্ষা করুন:
+        </p>
+        <div id="reflexBox" class="reflex-box" onclick="handleReflexClick()">
+          শুরু করতে এখানে ক্লিক করুন
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      © 2026 | Rajshahi Cantonment Public School and College — Crafted with Passion
+    </footer>
+  </div>
+
+  <!-- Live Bio Edit Modal -->
+  <div id="editModal" class="modal">
+    <div class="modal-content">
+      <h3>প্রোফাইল তথ্য আপডেট করুন</h3>
+      <label>আপনার নাম:</label>
+      <input type="text" id="inputName" value="আপনার নাম এখানে">
+
+      <label>প্রতিষ্ঠান / বায়ো:</label>
+      <input type="text" id="inputBio" value="Studying at Rajshahi Cantonment Public School and College">
+
+      <label>About সেকশন:</label>
+      <textarea id="inputAbout" rows="4">I am a dedicated humanities student with a keen eye for visual storytelling developed through comprehensive video editing training. Alongside my academic focus, I thrive on the precision and dynamism of sports, carrying that same energy and strategic mindset into my creative projects.</textarea>
+
+      <div style="margin-top: 18px; display: flex; gap: 10px; justify-content: flex-end;">
+        <button class="theme-btn" onclick="toggleModal(false)">বাতিল</button>
+        <button class="action-btn" onclick="saveProfile()">সেভ করুন</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Theme Switcher
+    function setTheme(theme) {
+      if (theme === 'default') {
+        document.documentElement.removeAttribute('data-theme');
+      } else {
+        document.documentElement.setAttribute('data-theme', theme);
+      }
+    }
+
+    // Live Image Upload Preview
+    function previewImage(event) {
+      const file = event.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          document.getElementById('profileImg').src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+    }
+
+    // Video LUT Color Filter
+    function applyLut(filterValue) {
+      document.getElementById('profileImg').style.filter = filterValue;
+    }
+
+    // Modal Controls
+    function toggleModal(show) {
+      document.getElementById('editModal').classList.toggle('open', show);
+    }
+
+    function saveProfile() {
+      document.getElementById('displayName').innerText = document.getElementById('inputName').value;
+      document.getElementById('displayBio').innerText = '🎓 ' + document.getElementById('inputBio').value;
+      document.getElementById('displayAbout').innerText = document.getElementById('inputAbout').value;
+      toggleModal(false);
+    }
+
+    // Reflex Speed Game
+    let reflexState = 'idle';
+    let startTime = 0;
+    let timer = null;
+
+    function handleReflexClick() {
+      const box = document.getElementById('reflexBox');
+      if (reflexState === 'idle' || reflexState === 'done') {
+        reflexState = 'waiting';
+        box.className = 'reflex-box ready';
+        box.innerText = 'সবুজ হওয়া পর্যন্ত অপেক্ষা করুন...';
+        const delay = Math.floor(Math.random() * 2500) + 1200;
+        timer = setTimeout(() => {
+          reflexState = 'go';
+          startTime = Date.now();
+          box.className = 'reflex-box go';
+          box.innerText = 'এখনই ক্লিক করুন! (SMASH!)';
+        }, delay);
+      } else if (reflexState === 'waiting') {
+        clearTimeout(timer);
+        reflexState = 'done';
+        box.className = 'reflex-box';
+        box.innerText = 'খুব তাড়াতাড়ি ক্লিক করেছেন! আবার চেষ্টা করুন।';
+      } else if (reflexState === 'go') {
+        const reaction = Date.now() - startTime;
+        reflexState = 'done';
+        box.className = 'reflex-box';
+        box.innerText = `⚡ আপনার রিফ্লেক্স স্পিড: ${reaction} ms! (আবার খেলতে ক্লিক করুন)`;
+      }
+    }
+  </script>
+</body>
+</html>
