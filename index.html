@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Personal portfolio and bio of a Humanities student at Rajshahi Cantonment School and College." />
+  <title>My Portfolio | Personal Bio</title>
+  <style>
+    :root {
+      --bg: #f5f7fb; --surface: rgba(255,255,255,.82); --text: #172033;
+      --muted: #68738a; --accent: #7657e8; --accent2: #21a6a0;
+      --line: rgba(30,41,59,.10); --shadow: 0 20px 60px rgba(31,41,75,.12);
+    }
+    body.dark {
+      --bg: #0c1220; --surface: rgba(22,31,51,.88); --text: #edf2ff;
+      --muted: #aab5ca; --accent: #a38cff; --accent2: #5bd1c6;
+      --line: rgba(226,232,240,.12); --shadow: 0 20px 60px rgba(0,0,0,.3);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif;
+      background:
+        radial-gradient(circle at 8% 8%, rgba(118,87,232,.13), transparent 28rem),
+        radial-gradient(circle at 92% 32%, rgba(33,166,160,.12), transparent 25rem), var(--bg);
+      color: var(--text); line-height: 1.65; transition: background .3s, color .3s;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1120px, 91%); margin: auto; }
+    header { position: sticky; top: 0; z-index: 20; backdrop-filter: blur(18px); background: var(--surface); border-bottom: 1px solid var(--line); }
+    nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { font-weight: 850; letter-spacing: -.04em; font-size: 1.15rem; }
+    .brand span { color: var(--accent); }
+    .navlinks { display: flex; align-items: center; gap: 25px; color: var(--muted); font-size: .92rem; }
+    .navlinks a:hover { color: var(--accent); }
+    .tools { display: flex; gap: 9px; align-items: center; }
+    button, .btn {
+      border: 1px solid var(--line); border-radius: 999px; padding: 10px 15px;
+      color: var(--text); background: var(--surface); cursor: pointer; font: inherit;
+      transition: transform .2s, background .2s, border-color .2s;
+    }
+    button:hover, .btn:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .hero { display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: 55px; padding: 82px 0 75px; min-height: 590px; }
+    .eyebrow { display: inline-flex; gap: 9px; align-items: center; color: var(--accent); font-weight: 750; font-size: .82rem; letter-spacing: .12em; text-transform: uppercase; }
+    .dot { width: 8px; height: 8px; background: var(--accent2); border-radius: 50%; box-shadow: 0 0 0 5px rgba(33,166,160,.13); }
+    h1 { font-size: clamp(2.7rem, 6vw, 5rem); line-height: 1.04; letter-spacing: -.065em; margin: 17px 0; }
+    h1 em { color: var(--accent); font-style: normal; }
+    .lead { color: var(--muted); font-size: 1.08rem; max-width: 590px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .primary { background: linear-gradient(120deg, var(--accent), #9a69df); color: white; border: 0; font-weight: 700; }
+    .photo-wrap { position: relative; width: min(100%, 390px); justify-self: center; }
+    .photo-wrap::before { content: ""; position: absolute; inset: 18px -17px -17px 18px; border: 2px solid var(--accent); border-radius: 30px; opacity: .5; }
+    .photo { position: relative; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 42%; border-radius: 28px; box-shadow: var(--shadow); display: block; }
+    .photo-tag { position: absolute; bottom: 22px; left: -24px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); padding: 12px 17px; border-radius: 15px; font-size: .85rem; backdrop-filter: blur(15px); }
+    section { padding: 62px 0; }
+    .section-head { margin-bottom: 28px; }
+    .section-head small { color: var(--accent); text-transform: uppercase; font-weight: 800; letter-spacing: .13em; }
+    h2 { font-size: clamp(2rem, 4vw, 2.8rem); letter-spacing: -.05em; margin: 5px 0 8px; line-height: 1.15; }
+    .section-head p { color: var(--muted); margin: 0; }
+    .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 24px; padding: 30px; box-shadow: var(--shadow); backdrop-filter: blur(14px); }
+    .about-grid { display: grid; grid-template-columns: 1.25fr .75fr; gap: 22px; }
+    .about-copy { color: var(--muted); }
+    .facts { display: grid; gap: 13px; }
+    .fact { padding: 15px; border-radius: 16px; background: rgba(118,87,232,.07); }
+    .fact b { display: block; font-size: .78rem; color: var(--accent); text-transform: uppercase; letter-spacing: .08em; }
+    .fact span { font-weight: 650; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: 21px; padding: 24px; transition: transform .25s, border-color .25s; }
+    .card:hover { transform: translateY(-6px); border-color: var(--accent); }
+    .icon { width: 46px; height: 46px; display: grid; place-items: center; border-radius: 14px; background: rgba(118,87,232,.12); font-size: 1.35rem; }
+    .card h3 { margin: 15px 0 6px; }
+    .card p { color: var(--muted); margin: 0; font-size: .94rem; }
+    .skill { margin: 18px 0; }
+    .skill-top { display: flex; justify-content: space-between; gap: 12px; font-weight: 650; font-size: .94rem; }
+    .track { height: 9px; background: var(--line); border-radius: 99px; overflow: hidden; margin-top: 9px; }
+    .fill { height: 100%; width: var(--level); background: linear-gradient(90deg, var(--accent), var(--accent2)); border-radius: inherit; }
+    .note { color: var(--muted); font-size: .85rem; }
+    .contact { text-align: center; padding: 42px 25px; background: linear-gradient(130deg, rgba(118,87,232,.13), rgba(33,166,160,.12)); }
+    footer { padding: 25px 0 38px; color: var(--muted); text-align: center; font-size: .88rem; }
+    #topBtn { position: fixed; right: 20px; bottom: 20px; z-index: 15; display: none; width: 46px; height: 46px; padding: 0; background: var(--accent); color: white; border: 0; box-shadow: var(--shadow); }
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .65s, transform .65s; }
+    .reveal.show { opacity: 1; transform: none; }
+    @media (max-width: 760px) {
+      .navlinks { display: none; } .hero { grid-template-columns: 1fr; padding: 55px 0; gap: 42px; }
+      .photo-wrap { width: min(78%, 330px); } .about-grid { grid-template-columns: 1fr; }
+      .cards { grid-template-columns: 1fr; } section { padding: 45px 0; }
+      .photo-tag { left: -13px; }
+    }
+    @media print {
+      header, .tools, .actions, #topBtn { display: none !important; }
+      body { background: white; color: #111; }
+      .panel, .card { box-shadow: none; break-inside: avoid; }
+      .hero { min-height: auto; padding: 20px 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="wrap">
+      <a class="brand" href="#home">MY<span>PORTFOLIO.</span></a>
+      <div class="navlinks">
+        <a href="#about">About</a><a href="#skills">Skills</a><a href="#interests">Interests</a><a href="#contact">Contact</a>
+      </div>
+      <div class="tools">
+        <button id="fontBtn" aria-label="Change text size" title="Change text size">A+</button>
+        <button id="themeBtn" aria-label="Toggle dark mode" title="Toggle dark mode">☾</button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="home" class="wrap">
+    <section class="hero">
+      <div class="reveal">
+        <div class="eyebrow"><span class="dot"></span> Student • Creative Thinker</div>
+        <h1>Hello, I'm a<br><em>Humanities</em><br>Student.</h1>
+        <p class="lead">A dedicated student with a passion for learning, visual storytelling and creative video editing.</p>
+        <div class="actions">
+          <a class="btn primary" href="#about">Explore my bio ↗</a>
+          <button class="btn" onclick="window.print()">Print / Save PDF ↓</button>
+        </div>
+      </div>
+      <div class="photo-wrap reveal">
+        <img class="photo" src="profile.jpg" alt="Profile portrait" />
+        <div class="photo-tag">📍 Rajshahi, Bangladesh</div>
+      </div>
+    </section>
+
+    <section id="about" class="reveal">
+      <div class="section-head"><small>01 / About me</small><h2>A little about who I am.</h2><p>My background, education and creative approach.</p></div>
+      <div class="about-grid">
+        <article class="panel">
+          <h3>My Story</h3>
+          <p class="about-copy">I am a dedicated humanities student with a keen eye for visual storytelling, developed through comprehensive video editing training. Alongside my academic focus, I enjoy creative work that values precision, dynamism and thoughtful planning. I bring the same energy and strategic mindset to my creative projects.</p>
+          <p class="about-copy">I believe learning and creativity go hand in hand. I am always interested in exploring new ideas, improving my skills and expressing stories through visual media.</p>
+        </article>
+        <aside class="panel facts">
+          <div class="fact"><b>Education</b><span>Rajshahi Cantonment School and College</span></div>
+          <div class="fact"><b>Academic Stream</b><span>Humanities</span></div>
+          <div class="fact"><b>Location</b><span>Rajshahi, Bangladesh</span></div>
+          <div class="fact"><b>Creative Interest</b><span>Video Editing & Visual Storytelling</span></div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="skills" class="reveal">
+      <div class="section-head"><small>02 / Skills</small><h2>Things I enjoy developing.</h2><p>A snapshot of my learning interests. These are not skill ratings.</p></div>
+      <div class="panel">
+        <div class="skill"><div class="skill-top"><span>Video Editing</span><span>Learning & practice</span></div><div class="track"><div class="fill" style="--level:82%"></div></div></div>
+        <div class="skill"><div class="skill-top"><span>Visual Storytelling</span><span>Creative interest</span></div><div class="track"><div class="fill" style="--level:76%"></div></div></div>
+        <div class="skill"><div class="skill-top"><span>Humanities & Research</span><span>Academic focus</span></div><div class="track"><div class="fill" style="--level:88%"></div></div></div>
+        <p class="note">Progress bars are decorative placeholders. Edit them to reflect your real experience if you want.</p>
+      </div>
+    </section>
+
+    <section id="interests" class="reveal">
+      <div class="section-head"><small>03 / Interests</small><h2>What inspires me.</h2></div>
+      <div class="cards">
+        <article class="card"><div class="icon">🎬</div><h3>Video Editing</h3><p>Exploring editing techniques, pacing and the craft of creating engaging videos.</p></article>
+        <article class="card"><div class="icon">🎨</div><h3>Visual Storytelling</h3><p>Turning ideas into meaningful visual experiences through creativity and design.</p></article>
+        <article class="card"><div class="icon">📚</div><h3>Humanities</h3><p>Learning about people, society, culture and the ideas that shape our world.</p></article>
+      </div>
+    </section>
+
+    <section id="contact" class="reveal">
+      <div class="panel contact">
+        <small class="eyebrow">04 / Get in touch</small>
+        <h2>Thanks for visiting!</h2>
+        <p class="lead" style="margin: 10px auto 22px;">Interested in creative ideas, video editing or meaningful collaboration? Feel free to connect.</p>
+        <button class="btn primary" onclick="copyEmail()">Copy email address</button>
+        <p class="note" id="contactNote">Add your email in the code to activate this contact button.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap">Designed with curiosity & creativity · <span id="year"></span></div></footer>
+  <button id="topBtn" aria-label="Back to top" title="Back to top">↑</button>
+
+  <script>
+    // Add your email address between the quotes below when you are ready.
+    const EMAIL_ADDRESS = "";
+
+    const themeBtn = document.getElementById("themeBtn");
+    themeBtn.addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+      themeBtn.textContent = document.body.classList.contains("dark") ? "☀" : "☾";
+    });
+
+    let largeText = false;
+    document.getElementById("fontBtn").addEventListener("click", () => {
+      largeText = !largeText;
+      document.documentElement.style.fontSize = largeText ? "18px" : "16px";
+      document.getElementById("fontBtn").textContent = largeText ? "A−" : "A+";
+    });
+
+    const topBtn = document.getElementById("topBtn");
+    window.addEventListener("scroll", () => {
+      topBtn.style.display = window.scrollY > 450 ? "block" : "none";
+    });
+    topBtn.addEventListener("click", () => window.scrollTo({top: 0, behavior: "smooth"}));
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("show");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {threshold: 0.12});
+    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    async function copyEmail() {
+      const note = document.getElementById("contactNote");
+      if (!EMAIL_ADDRESS) {
+        note.textContent = "Please add your email address in the EMAIL_ADDRESS variable inside index.html.";
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(EMAIL_ADDRESS);
+        note.textContent = "Email address copied!";
+      } catch {
+        note.textContent = "Email: " + EMAIL_ADDRESS;
+      }
+    }
+  </script>
+</body>
+</html>
